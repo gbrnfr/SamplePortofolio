@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Gibran Farreezsky — Mahasiswa Sistem Informasi &amp; Pengembang Web</title>
+    <meta name="description" content="Portofolio pribadi Muhammad Gibran Farreezsky, mahasiswa Sistem Informasi dan pengembang web yang berfokus pada antarmuka yang bersih, responsif, dan mudah diakses.">
+    <meta name="author" content="Muhammad Gibran Farreezsky">
+    <meta name="theme-color" content="#09090F" id="themeColorMeta">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Pratinjau Open Graph / media sosial -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Muhammad Gibran Farreezsky — Pengembang Web">
+    <meta property="og:description" content="Mahasiswa Sistem Informasi dan pengembang web yang berfokus pada antarmuka yang bersih, responsif, dan mudah diakses.">
+    <meta property="og:image" content="assets/images/profile.png">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Font: Space Grotesk untuk judul, Inter untuk teks, Share Tech Mono untuk label teknis. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Terapkan tema sebelum halaman ditampilkan untuk mencegah kedipan tema yang salah.
+         Skrip kecil ini sengaja ditulis langsung di halaman; logika utama tetap berada di js/script.js. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+
+            var stored = null;
+            try { stored = localStorage.getItem('mgf-theme'); } catch (error) { /* localStorage bisa diblokir browser */ }
+
+            // Default: dark mode untuk pengunjung baru. Pilihan pengguna tetap diprioritaskan.
+            var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+
+            root.setAttribute('data-theme', theme);
+
+            var meta = document.getElementById('themeColorMeta');
+            if (meta) {
+                meta.setAttribute('content', theme === 'dark' ? '#09090F' : '#EDF1F7');
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <!-- Semua ikon memakai SVG inline agar tidak bergantung pada CDN. -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18"/>
+        </symbol>
+        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M7 7h10v10"/>
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+        </symbol>
+        <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+            <path d="M12 5v14M6 13l6 6 6-6"/>
+        </symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+            <path d="M12 19V5M6 11l6-6 6 6"/>
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24">
+            <path d="M14 4h6v6M20 4l-9 9"/>
+            <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>
+        </symbol>
+        <symbol id="icon-github" viewBox="0 0 24 24">
+            <path d="M12 .5C5.73.5.86 5.37.86 11.64c0 4.99 3.24 9.22 7.74 10.72.57.1.78-.25.78-.55v-2.15c-3.15.68-3.82-1.34-3.82-1.34-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.52-.29-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.66 5.31-5.19 5.59.4.35.76 1.04.76 2.1v3.12c0 .3.21.66.79.55a11.15 11.15 0 0 0 7.73-10.72C23.14 5.37 18.27.5 12 .5Z"/>
+        </symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45Z"/>
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 6 9-6"/>
+        </symbol>
+        <symbol id="icon-message" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z"/>
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+            <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>
+        </symbol>
+        <symbol id="icon-layout" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18M9 10v10"/>
+        </symbol>
+        <symbol id="icon-terminal" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="m7 9 3 3-3 3M13 15h4"/>
+        </symbol>
+        <symbol id="icon-tool" viewBox="0 0 24 24">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2.1 2.1 0 0 0 3 3l6-6a4 4 0 0 0 5.4-5.4l-2.5 2.5-3-3 2.5-2.5Z"/>
+        </symbol>
+        <symbol id="icon-graduation" viewBox="0 0 24 24">
+            <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
+            <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 8h.01"/>
+        </symbol>
+    </svg>
+
+    <!-- ============================= HEADER ============================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="MGF — kembali ke beranda">
+                <span class="brand-mark">GBRNFR</span><span class="brand-dot">.</span>
+            </a>
+
+            <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+                <ul class="nav-list">
+                    <li><a class="nav-link is-active" href="#home" data-nav-link aria-current="location">Beranda</a></li>
+                    <li><a class="nav-link" href="#about" data-nav-link>Tentang</a></li>
+                    <li><a class="nav-link" href="#skills" data-nav-link>Keahlian</a></li>
+                    <li><a class="nav-link" href="#projects" data-nav-link>Proyek</a></li>
+                    <li><a class="nav-link" href="#contact" data-nav-link>Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode terang" title="Ganti tema">
+                    <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+                    <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+                    <svg class="icon menu-icon menu-icon--open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+                    <svg class="icon menu-icon menu-icon--close" aria-hidden="true"><use href="#icon-x"></use></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-progress" aria-hidden="true">
+            <span id="scrollProgress"></span>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- ============================= BERANDA ============================= -->
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <!-- Latar dot grid interaktif; dekoratif dan hanya untuk area hero. -->
+            <canvas class="home-dot-grid" id="homeDotGrid" aria-hidden="true"></canvas>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <p class="eyebrow">
+                            Halo, saya
+                        </p>
+
+                        <h1 class="hero-title" id="hero-title">
+                            <span class="hero-name-line">Muhammad</span>
+                            <span class="hero-name-line">Gibran</span>
+                            <span class="hero-name-line">Farreezsky</span>
+                        </h1>
+
+                        <p class="hero-role">
+                            Mahasiswa Sistem Informasi
+                            <span class="role-divider" aria-hidden="true">/</span>
+                            Pengembang Web
+                        </p>
+
+                        <p class="hero-description">
+                            Saya membangun website yang bersih dan responsif, serta senang
+                            mengubah ide menjadi pengalaman digital yang sederhana dan penuh pertimbangan.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a class="btn btn--primary" href="#projects">
+                                Lihat Proyek Saya
+                                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                            </a>
+                            <a class="btn btn--ghost" href="#contact">
+                                Hubungi Saya
+                                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                            </a>
+                        </div>
+
+                        <ul class="hero-meta" aria-label="Fakta singkat">
+                            <li>
+                                <span class="meta-label">Berbasis di</span>
+                                <span class="meta-value">Indonesia</span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Fokus</span>
+                                <span class="meta-value">Pengembangan Web</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="hero-visual">
+                        <figure class="portrait-frame">
+                            <div class="portrait-image">
+                                <picture>
+                                    <img src="assets/images/profile.png"
+                                         alt="Potret Muhammad Gibran Farreezsky"
+                                         width="900" height="900" fetchpriority="high">
+                                </picture>
+                            </div>
+                            <figcaption class="portrait-caption">
+                                <span>GBRNFR</span>
+                                <span>Portofolio</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= TENTANG ============================= -->
+        <section class="section" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-heading">
+                        <h2 class="section-title" id="about-title">Tentang Saya</h2>
+                        <p class="section-lead">
+                            Sedikit konteks tentang siapa saya, apa yang sedang saya pelajari,
+                            dan bagaimana saya memandang web.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-media" data-reveal>
+                        <figure class="about-figure">
+                            <picture>
+                                <img src="assets/images/profile.png"
+                                     alt="Muhammad Gibran Farreezsky tersenyum dalam foto potret"
+                                     width="900" height="900" loading="lazy">
+                            </picture>
+                            <figcaption>
+                                <span class="about-figure-name">Muhammad Gibran Farreezsky</span>
+                                <span class="about-figure-meta">Mahasiswa Sistem Informasi / Universitas Pamulang</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="about-content" data-reveal>
+                        <p class="about-lead">
+                            Saya mahasiswa Sistem Informasi di Universitas Pamulang dengan fokus
+                            yang terus berkembang pada pengembangan frontend.
+                        </p>
+                        <p>
+                            Saya menikmati proses mengubah ide menjadi antarmuka yang jelas:
+                            menyusun konten, membentuk tata letak, dan menambahkan interaksi
+                            secukupnya agar terasa natural. Sebagian besar karya saya dibangun
+                            dengan HTML, CSS, dan JavaScript.
+                        </p>
+                        <p>
+                            Saat ini saya memperdalam kemampuan JavaScript sambil berlatih membuat
+                            tata letak responsif, komponen yang mudah diakses, serta kode yang
+                            bersih dan mudah dipelihara melalui tugas kuliah dan proyek pribadi.
+                        </p>
+
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <svg class="icon info-icon" aria-hidden="true"><use href="#icon-graduation"></use></svg>
+                                <span class="info-label">Pendidikan</span>
+                                <span class="info-value">Universitas Pamulang</span>
+                            </div>
+                            <div class="info-item">
+                                <svg class="icon info-icon" aria-hidden="true"><use href="#icon-layout"></use></svg>
+                                <span class="info-label">Peran</span>
+                                <span class="info-value">Mahasiswa Sistem Informasi</span>
+                            </div>
+                            <div class="info-item">
+                                <svg class="icon info-icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                <span class="info-label">Fokus</span>
+                                <span class="info-value">Frontend &amp; Pengembangan Web</span>
+                            </div>
+                            <div class="info-item">
+                                <svg class="icon info-icon" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+                                <span class="info-label">Sedang dipelajari</span>
+                                <span class="info-value">JavaScript &amp; antarmuka responsif</span>
+                            </div>
+                        </div>
+
+                        <a class="text-link" href="#contact">
+                            Mari bekerja sama
+                            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= KEAHLIAN ============================= -->
+        <section class="section" id="skills" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-heading">
+                        <h2 class="section-title" id="skills-title">Keahlian Saya</h2>
+                        <p class="section-lead">
+                            Alat dan dasar yang saya gunakan untuk membangun web,
+                            dari struktur dan gaya hingga interaksi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card" data-reveal>
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-layout"></use></svg>
+                            </span>
+                            <span class="skill-index">01</span>
+                        </div>
+                        <h3>Pengembangan Frontend</h3>
+                        <p>Membangun antarmuka yang mudah diakses dan responsif, dari struktur semantik hingga interaksi yang rapi.</p>
+                        <ul class="chip-list" aria-label="Keahlian pengembangan frontend">
+                            <li class="chip">HTML5</li>
+                            <li class="chip">CSS3</li>
+                            <li class="chip">JavaScript</li>
+                            <li class="chip">Desain Responsif</li>
+                            <li class="chip">Bootstrap</li>
+                            <li class="chip">jQuery</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card" data-reveal>
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+                            </span>
+                            <span class="skill-index">02</span>
+                        </div>
+                        <h3>Pemrograman</h3>
+                        <p>Melatih logika, membangun interaksi aplikasi, dan mengembangkan aplikasi Android melalui tugas kuliah maupun proyek pribadi.</p>
+                        <ul class="chip-list" aria-label="Keahlian pemrograman">
+                            <li class="chip">JavaScript</li>
+                            <li class="chip">Dart</li>
+                            <li class="chip">Flutter</li>
+                            <li class="chip">Penanganan Event</li>
+                            <li class="chip">Algoritma Dasar</li>
+                            <li class="chip">Validasi Formulir</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card" data-reveal>
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-tool"></use></svg>
+                            </span>
+                            <span class="skill-index">03</span>
+                        </div>
+                        <h3>Alat</h3>
+                        <p>Alat sehari-hari yang saya gunakan untuk menulis, menguji, dan menjaga proyek tetap terorganisasi.</p>
+                        <ul class="chip-list" aria-label="Alat pengembangan">
+                            <li class="chip">VS Code</li>
+                            <li class="chip">Git</li>
+                            <li class="chip">GitHub</li>
+                            <li class="chip">Android Studio</li>
+                            <li class="chip">Live Server</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Ubah daftar keterampilan di atas sesuai kemampuan Anda. -->
+                <p class="skills-note">Saat ini saya berfokus pada dasar-dasar frontend dan JavaScript.</p>
+            </div>
+        </section>
+
+        <!-- ============================= PROYEK ============================= -->
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-heading">
+                        <h2 class="section-title" id="projects-title">Proyek yang Saya Bangun</h2>
+                        <p class="section-lead">
+                            Pilihan tugas kuliah dan proyek pribadi,
+                            dari website responsif hingga eksperimen Android.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Proyek unggulan -->
+                    <article class="project-card project-card--featured" data-reveal>
+                        <div class="project-media">
+                            <img src="assets/images/project-portfolio.svg"
+                                 alt="Ilustrasi antarmuka browser bergaya cyberpunk untuk website portofolio pribadi"
+                                 width="1200" height="760" loading="lazy">
+                            <span class="project-number">01</span>
+                        </div>
+                        <div class="project-content">
+                            <p class="project-kicker">Proyek unggulan</p>
+                            <h3>Website Portofolio Pribadi</h3>
+                            <p>
+                                Website pribadi bergaya cyberpunk yang dibangun dari nol dengan tata letak
+                                responsif, tema terang/gelap tersimpan, dan gerakan yang halus.
+                            </p>
+                            <ul class="tech-list" aria-label="Teknologi yang digunakan dalam Website Portofolio Pribadi">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a class="project-btn project-btn--primary" href="#"
+                                   data-placeholder="Tautan proyek belum tersedia.">
+                                    Lihat Proyek
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                                </a>
+                                <a class="project-btn" href="#"
+                                   data-placeholder="Tautan kode sumber belum tersedia.">
+                                    Kode Sumber
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 02 -->
+                    <article class="project-card" data-reveal>
+                        <div class="project-media">
+                            <img src="assets/images/project-mymusiclibrary.svg"
+                                 alt="Ilustrasi aplikasi pemutar musik di layar ponsel"
+                                 width="1200" height="760" loading="lazy">
+                            <span class="project-number">02</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>MyMusicLibrary</h3>
+                            <p>
+                                Pemutar musik Android untuk mengatur dan memutar lagu lokal
+                                melalui antarmuka yang sederhana dan terfokus.
+                            </p>
+                            <ul class="tech-list" aria-label="Teknologi yang digunakan dalam MyMusicLibrary">
+                                <li>Android</li>
+                                <li>Dart</li>
+                                <li>Flutter</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a class="project-btn project-btn--primary" href="#"
+                                   data-placeholder="Tautan proyek belum tersedia.">
+                                    Lihat Proyek
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                                </a>
+                                <a class="project-btn" href="#"
+                                   data-placeholder="Tautan kode sumber belum tersedia.">
+                                    Kode Sumber
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 03 -->
+                    <article class="project-card" data-reveal>
+                        <div class="project-media">
+                            <img src="assets/images/project-akari-lounge.svg"
+                                 alt="Ilustrasi website editorial untuk Akari Lounge, restoran Jepang"
+                                 width="1200" height="760" loading="lazy">
+                            <span class="project-number">03</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Akari Lounge</h3>
+                            <p>
+                                Website restoran untuk lounge Jepang, memadukan tata letak editorial
+                                dengan menu yang jelas dan navigasi mobile-first.
+                            </p>
+                            <ul class="tech-list" aria-label="Teknologi yang digunakan dalam Akari Lounge">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a class="project-btn project-btn--primary" href="#"
+                                   data-placeholder="Tautan proyek belum tersedia.">
+                                    Lihat Proyek
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                                </a>
+                                <a class="project-btn" href="#"
+                                   data-placeholder="Tautan kode sumber belum tersedia.">
+                                    Kode Sumber
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 04 -->
+                    <article class="project-card" data-reveal>
+                        <div class="project-media">
+                            <img src="assets/images/project-sim.svg"
+                                 alt="Ilustrasi dasbor dan tabel data untuk sistem informasi manajemen"
+                                 width="1200" height="760" loading="lazy">
+                            <span class="project-number">04</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Sistem Informasi Manajemen</h3>
+                            <p>
+                                Konsep sistem informasi manajemen untuk mengorganisasi data,
+                                pengguna, dan laporan dalam satu dasbor.
+                            </p>
+                            <ul class="tech-list" aria-label="Teknologi yang digunakan dalam Sistem Informasi Manajemen">
+                                <li>PHP</li>
+                                <li>MySQL</li>
+                                <li>Bootstrap</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a class="project-btn project-btn--primary" href="#"
+                                   data-placeholder="Tautan proyek belum tersedia.">
+                                    Lihat Proyek
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                                </a>
+                                <a class="project-btn" href="#"
+                                   data-placeholder="Tautan kode sumber belum tersedia.">
+                                    Kode Sumber
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 05 -->
+                    <article class="project-card" data-reveal>
+                        <div class="project-media">
+                            <img src="assets/images/project-landing-page.svg"
+                                 alt="Ilustrasi landing page dengan judul besar dan ajakan bertindak"
+                                 width="1200" height="760" loading="lazy">
+                            <span class="project-number">05</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Landing Page Website</h3>
+                            <p>
+                                Landing page yang berfokus pada konversi dengan hierarki yang jelas,
+                                ajakan bertindak yang terarah, dan ukuran halaman yang ringan.
+                            </p>
+                            <ul class="tech-list" aria-label="Teknologi yang digunakan dalam Landing Page Website">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a class="project-btn project-btn--primary" href="#"
+                                   data-placeholder="Tautan proyek belum tersedia.">
+                                    Lihat Proyek
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                                </a>
+                                <a class="project-btn" href="#"
+                                   data-placeholder="Tautan kode sumber belum tersedia.">
+                                    Kode Sumber
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="projects-footer">
+                    <p>Eksperimen dan catatan belajar lainnya ada di GitHub.</p>
+                    <a class="text-link" href="https://github.com/gbrnfr" target="_blank" rel="noopener noreferrer">
+                        Kunjungi GitHub
+                        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= KONTAK ============================= -->
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-heading">
+                        <h2 class="section-title" id="contact-title">Mari Bangun Sesuatu</h2>
+                        <p class="section-lead">
+                            Punya proyek, kesempatan magang, atau pertanyaan?
+                            Kotak masuk saya terbuka.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info" data-reveal>
+                        <p class="contact-lead">
+                            Cara tercepat untuk menghubungi saya adalah melalui email atau WhatsApp.
+                            Anda juga dapat menemukan saya di GitHub dan LinkedIn.
+                        </p>
+
+                        <address class="contact-address">
+                            <a class="contact-item" href="https://mail.google.com/mail/?view=cm&fs=1&to=mgibran.farreezsky@gmail.com"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                <span class="contact-icon">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                                </span>
+                                <span class="contact-text">
+                                    <span class="contact-label">Email</span>
+                                    <span class="contact-value">mgibran.farreezsky@gmail.com</span>
+                                </span>
+                                <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                            </a>
+
+                            <a class="contact-item" href="https://wa.me/6285977589009" target="_blank" rel="noopener noreferrer">
+                                <span class="contact-icon">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-message"></use></svg>
+                                </span>
+                                <span class="contact-text">
+                                    <span class="contact-label">WhatsApp</span>
+                                    <span class="contact-value">+62 859-7758-9009</span>
+                                </span>
+                                <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                            </a>
+
+                            <a class="contact-item" href="https://github.com/gbrnfr" target="_blank" rel="noopener noreferrer">
+                                <span class="contact-icon">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                                </span>
+                                <span class="contact-text">
+                                    <span class="contact-label">GitHub</span>
+                                    <span class="contact-value">github.com/gbrnfr</span>
+                                </span>
+                                <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                            </a>
+
+                            <a class="contact-item" href="#"
+                               data-placeholder="LinkedIn masih berupa placeholder.">
+                                <span class="contact-icon">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+                                </span>
+                                <span class="contact-text">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <span class="contact-value">linkedin.com/in/gbrnfr</span>
+                                </span>
+                                <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                            </a>
+                        </address>
+                    </div>
+
+                    <!-- Kirim Pesan Ke Saya -->
+                    <div class="contact-form-wrap" data-reveal>
+                        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mdezowke" method="POST" novalidate>
+                            <div class="form-intro">
+                                <h3>Kirim pesan</h3>
+                                <p>Ceritakan sedikit tentang ide Anda.</p>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="name">Nama</label>
+                                    <input type="text" id="name" name="name" placeholder="Nama Anda"
+                                           autocomplete="name" required minlength="2" aria-describedby="nameError">
+                                    <p class="field-error" id="nameError"></p>
+                                </div>
+
+                                <div class="field">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="email.anda@contoh.com"
+                                           autocomplete="email" required aria-describedby="emailError">
+                                    <p class="field-error" id="emailError"></p>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="subject">Subjek</label>
+                                <input type="text" id="subject" name="subject" placeholder="Apa topiknya?"
+                                       required minlength="3" aria-describedby="subjectError">
+                                <p class="field-error" id="subjectError"></p>
+                            </div>
+
+                            <div class="field">
+                                <label for="message">Pesan</label>
+                                <textarea id="message" name="message" rows="5"
+                                          placeholder="Tulis pesan Anda di sini..."
+                                          required minlength="10" aria-describedby="messageError"></textarea>
+                                <p class="field-error" id="messageError"></p>
+                            </div>
+
+                            <div class="form-footer">
+                                <button class="btn btn--primary" type="submit">
+                                    Kirim Pesan
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                                </button>
+                            </div>
+
+                            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="#home" aria-label="MGF — kembali ke beranda">
+                        <span class="brand-mark">MGF</span><span class="brand-dot">.</span>
+                    </a>
+                    <p>
+                        Mahasiswa Sistem Informasi dan pengembang web yang berbasis di Indonesia.
+                        Saat ini terus belajar, membangun, dan menyempurnakan satu proyek dalam satu waktu.
+                    </p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Navigasi footer">
+                    <p class="footer-heading">Navigasi</p>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#skills">Keahlian</a></li>
+                        <li><a href="#projects">Proyek</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-social">
+                    <p class="footer-heading">Terhubung</p>
+                    <div class="social-links">
+                        <a href="https://github.com/gbrnfr" target="_blank" aria-label="GitHub">
+                            <svg class="icon icon--brand" aria-hidden="true"><use href="#icon-github"></use></svg>
+                        </a>
+                        <a href="#" data-placeholder="Tautan LinkedIn belum tersedia."
+                           aria-label="LinkedIn">
+                            <svg class="icon icon--brand" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mgibran.farreezsky@gmail.com" target="_blank"
+                           aria-label="Email">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> Muhammad Gibran Farreezsky. Seluruh hak cipta dilindungi.</p>
+                <p>Dibangun dengan HTML, CSS &amp; JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <svg class="icon toast-icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+        <span id="toastMessage"></span>
+    </div>
+</body>
+</html>

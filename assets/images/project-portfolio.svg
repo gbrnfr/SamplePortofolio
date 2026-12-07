@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title" lang="id">
+    <title id="title">Ilustrasi antarmuka browser website portofolio pribadi bergaya cyberpunk</title>
+    <defs>
+        <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.2" fill="#1A4A54"/>
+        </pattern>
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.14"/>
+        </filter>
+        <clipPath id="windowClip">
+            <rect x="140" y="96" width="920" height="568" rx="20"/>
+        </clipPath>
+    </defs>
+
+    <rect width="1200" height="760" fill="#09090F"/>
+    <rect x="700" y="40" width="440" height="440" fill="url(#dots)" opacity="0.55"/>
+
+    <!-- Bingkai browser -->
+    <g filter="url(#shadow)">
+        <rect x="140" y="96" width="920" height="568" rx="20" fill="#11111B" stroke="#23414B"/>
+    </g>
+
+    <g clip-path="url(#windowClip)">
+        <!-- Bilah browser -->
+        <rect x="140" y="96" width="920" height="52" fill="#1B1B2A"/>
+        <line x1="140" y1="148" x2="1060" y2="148" stroke="#1E3A45"/>
+        <circle cx="170" cy="122" r="5.5" fill="#00F0FF"/>
+        <circle cx="190" cy="122" r="5.5" fill="#FF00A8"/>
+        <circle cx="210" cy="122" r="5.5" fill="#9D4EDD"/>
+        <rect x="420" y="109" width="380" height="26" rx="13" fill="#1B1B2A"/>
+        <text x="440" y="127" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#A1A1AA" letter-spacing="1">mgf.dev / portfolio</text>
+
+        <!-- Halaman -->
+        <text x="200" y="210" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#A1A1AA" letter-spacing="3.2">HALO, SAYA</text>
+        <circle cx="191" cy="206" r="3" fill="#00F0FF"/>
+
+        <text x="192" y="284" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#F5F5F5" letter-spacing="-4">MUHAMMAD</text>
+        <text x="192" y="344" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#00F0FF" letter-spacing="-4">GIBRAN</text>
+        <text x="192" y="404" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#F5F5F5" letter-spacing="-4">FARREEZSKY</text>
+
+        <text x="200" y="440" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#C7C7D1" letter-spacing="0.5">MAHASISWA INFORMATIKA / PENGEMBANG WEB</text>
+
+        <rect x="200" y="472" width="220" height="40" rx="8" fill="#00F0FF"/>
+        <text x="236" y="497" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#05070D">LIHAT PROYEK SAYA</text>
+        <path d="M392 492h10m-4-4 4 4-4 4" stroke="#05070D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="434" y="472" width="150" height="40" rx="8" fill="none" stroke="#1E3A45"/>
+        <text x="466" y="497" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#F5F5F5">HUBUNGI SAYA</text>
+
+        <!-- Potret -->
+        <rect x="760" y="190" width="236" height="300" rx="14" fill="#1B1B2A"/>
+        <circle cx="878" cy="300" r="52" fill="#263242"/>
+        <path d="M802 490c8-66 40-100 76-100s68 34 76 100" fill="#263242"/>
+        <rect x="760" y="190" width="236" height="300" rx="14" fill="none" stroke="#23414B"/>
+        <rect x="786" y="444" width="184" height="26" rx="6" fill="#11111B" stroke="#23414B"/>
+        <text x="798" y="461" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#A1A1AA" letter-spacing="1">MGF / PORTOFOLIO</text>
+
+        <line x1="200" y1="550" x2="996" y2="550" stroke="#1B1B2A"/>
+        <text x="200" y="580" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#A1A1AA" letter-spacing="2.2">BERBASIS DI INDONESIA</text>
+        <text x="410" y="580" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#A1A1AA" letter-spacing="2.2">FOKUS / PENGEMBANGAN WEB</text>
+    </g>
+
+    <g opacity="0.55">
+        <text x="140" y="724" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#A1A1AA" letter-spacing="3">KARYA PILIHAN — 2026</text>
+        <line x1="390" y1="720" x2="1060" y2="720" stroke="#1E3A45"/>
+        <text x="1060" y="724" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#A1A1AA" text-anchor="end" letter-spacing="3">01</text>
+    </g>
+</svg>
